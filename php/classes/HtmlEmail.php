@@ -151,18 +151,23 @@ class HtmlEmail
         // check if the total attachment size is past the limit
         if(is_array($args['attachments'])){
             foreach ($args['attachments'] as $index => $attach) {
-                // This attachment is bigger than the limit
-                if(filesize($attach) > $maxSize){
-                    /**
-                     * Move the attachment to a private folder
-                     */
+                // This individual attachment is bigger than the limit
+                if(filesize($attach) > $maxSize * 1048576 ){
                     $fileName       = basename($attach);
-                    $destination    = wp_upload_dir()['basedir'] . '/private/' . $fileName;
-                    $url            = TSJIPPY\pathToUrl($destination);
-                    $wpFileSystem   = TSJIPPY\loadWpFileSystem();
 
-                    // Move the attachment
-                    $wpFileSystem->move($attach, $destination);
+                    /**
+                     * Move the attachment to a private folder if needed
+                     */
+                    if(!str_contains($attach, '/private/')){
+                        $destination    = wp_upload_dir()['basedir'] . '/private/' . $fileName;
+                        $url            = TSJIPPY\pathToUrl($destination);
+                        $wpFileSystem   = TSJIPPY\loadWpFileSystem();
+
+                        // Move the attachment
+                        $wpFileSystem->move($attach, $destination);
+                    }else{
+                        $url            = TSJIPPY\pathToUrl($attach);
+                    }
 
                     // Get an unique hash
                     $hash   = $this->createFileHash($url);
@@ -174,14 +179,15 @@ class HtmlEmail
                     $args['message']    .= $link;
 
                     TSJIPPY\printArray("File '$attach' is larger than the limit of $maxSize MB for e-mail attachment, transformed it to a clickable link");
-                }
-                $totalSize   += filesize($attach);
 
-                // if this is more than the limit
-                if (
-                    number_format($totalSize / 1048576, 2) >= $maxSize &&   // Total so far is more than then the max
-                    count($args['attachments']) > 1                         // We have more than one attachment
-                ) {
+                    // Remove as attachment 
+                    unset($args['attachments'][$index]);
+                }else{
+                    $totalSize   += filesize($attach);
+                }
+
+                // if the total size is more than the limit
+                if ( $totalSize >= $maxSize * 1048576 ) {
                     $remaining[]    = $attach;
                     unset($args['attachments'][$index]);
                 }

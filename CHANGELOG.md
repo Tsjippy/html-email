@@ -6,6 +6,7 @@
 ### Changed
 
 ### Fixed
+- handling of large attachments
 
 ### Updated
 

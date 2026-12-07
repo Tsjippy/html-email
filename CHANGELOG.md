@@ -6,9 +6,14 @@
 ### Changed
 
 ### Fixed
-- handling of large attachments
 
 ### Updated
+
+## [10.8.5] - 2026-12-07
+
+
+### Fixed
+- handling of large attachments
 
 ## [10.8.4] - 2026-11-27
 

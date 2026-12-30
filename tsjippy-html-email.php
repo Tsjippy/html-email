@@ -9,8 +9,8 @@ use TSJIPPY;
  * Description:          This plugin will place all e-mails sent in a nice format.<br>It will also add a warning to the bottom of the e-mail about it being an automated e-mail.<br>If there is no complementary close in the e-mail it will add oneIt will also monitor how often an e-mail is opened.<br>
  * Version:              10.8.7
  * Author:               Ewald Harmsen
- * AuthorURI:            harmseninnigeria.nl
- * Requires at least:    6.3
+ * AuthorURI:            harmsenopmissie.nl
+ * Requires at least:    7.0
  * Requires PHP:         8.3
  * Plugin URI:           https://github.com/Tsjippy/htmlemail/
  * Tested:               7.2
